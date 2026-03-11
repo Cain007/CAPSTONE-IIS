@@ -1,0 +1,86 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USER MODEL
+// ============================================
+model User {
+  id                   Int       @id @default(autoincrement())
+  email                String    @unique
+  password             String    // Hashed with bcrypt
+  fullName             String    @map("full_name")
+  role                 Role      // owner, admin, or staff
+  isActive             Boolean   @default(true) @map("is_active")
+  mustChangePassword   Boolean   @default(true) @map("must_change_password")
+  failedLoginAttempts  Int       @default(0) @map("failed_login_attempts")
+  lockedUntil          DateTime? @map("locked_until")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  createdBy            Int?      @map("created_by")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+  lastLogin            DateTime? @map("last_login")
+  
+  // Relations
+  loginHistory         LoginHistory[]
+  passwordResetTokens  PasswordResetToken[]
+  
+  @@map("users")
+}
+
+// ============================================
+// LOGIN HISTORY MODEL (Audit Trail)
+// ============================================
+model LoginHistory {
+  id             Int       @id @default(autoincrement())
+  userId         Int?      @map("user_id")
+  email          String
+  success        Boolean
+  ipAddress      String?   @map("ip_address")
+  userAgent      String?   @map("user_agent")
+  failureReason  String?   @map("failure_reason")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  
+  // Relations
+  user           User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  @@map("login_history")
+  @@index([userId])
+  @@index([email])
+  @@index([createdAt])
+}
+
+// ============================================
+// PASSWORD RESET TOKEN MODEL
+// ============================================
+model PasswordResetToken {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  token     String   @unique
+  expiresAt DateTime @map("expires_at")
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("password_reset_tokens")
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ============================================
+// ROLE ENUM
+// ============================================
+enum Role {
+  owner   // Full system access
+  admin   // Management access
+  staff   // Limited access
+}

@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.header h1 {
+  color: white;
+  font-size: 72px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 28px;
+  font-weight: 300;
+}
+
+.options-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  width: 100%;
+  max-width: 1600px;
+  padding: 0 100px;
+}
+
+.option-card {
+  background: white;
+  border-radius: 30px;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.option-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.option-card.admin::before {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+}
+
+.option-card.faculty::before {
+  background: linear-gradient(135deg, #4ECDC4, #44A08D);
+}
+
+.option-card.student::before {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.option-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+.option-card:hover::before {
+  opacity: 1;
+}
+
+.option-card h2 {
+  font-size: 64px;
+  color: #2d3748;
+  font-weight: 700;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.option-card:hover h2 {
+  color: white;
+  transform: scale(1.1);
+}
